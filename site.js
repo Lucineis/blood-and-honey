@@ -41,7 +41,7 @@ function show(){const m=by(location.hash.slice(1));if(!m){dlg.open&&dlg.close();
  <h2 id="pname" tabindex="-1" autofocus>${m.name}</h2><p>${m.title}${m.age?`, ${m.age}`:""}</p><p class="hook">${m.hook}</p><p class="about">${m.about}</p>
  ${m.id==="patron"?'<p class="warn">Play him last. His story gives away everybody\'s secrets.</p>':m.spoil?'<p class="warn">His story gives away one of the big twists. Play Raskos first.</p>':""}
  ${link?`<a class="go" href="${encodeURI(link)}" target="_blank" rel="noopener">Play ${m.name}</a>`:""}
- <p class="scratch">${m.quote}</p>
+ ${matchMedia("(prefers-reduced-motion:reduce)").matches?"":`<img class="ban" src="img/banners/${m.id}.webp" width="1000" height="333" alt="${m.name}, ${m.title}: ${m.quote}" onerror="this.remove()">`}<p class="scratch">${m.quote}</p>
 
  <h3>Tangled up with</h3>${ties(m)}
  <button class="copy">Copy the link to this page</button></div></div>`;
