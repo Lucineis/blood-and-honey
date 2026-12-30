@@ -22,7 +22,6 @@ const found={};
 function pic(path,cb){if(path in found){found[path]&&cb(found[path]);return}
  const ext=["jpg","png","webp","jpeg"];let i=0;const t=new Image;t.onload=()=>{found[path]=t.src;cb(t.src)};t.onerror=()=>++i<ext.length?t.src=`img/${path}.${ext[i]}`:found[path]="";t.src=`img/${path}.${ext[0]}`}
 function put(el,path,alt){pic(path,src=>{const im=new Image;im.src=src;im.alt=alt;el.querySelector("svg")?.remove();el.querySelector(".soon")?.remove();el.prepend(im);el.classList.add("has")})}
-pic("scenes/banner",src=>{const s=$(".hero>svg"),im=new Image;im.src=src;im.alt="";s.replaceWith(im)});
 
 const wide=matchMedia("(min-width:760px)");
 function combs(){document.querySelectorAll(".comb").forEach(c=>{c.replaceChildren();const l=MEN.filter(m=>m.side===c.dataset.side);let i=0;

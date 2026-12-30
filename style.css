@@ -127,3 +127,10 @@ dialog::backdrop{background:#2a120dcc}
 .ban{display:block;width:100%;height:auto;margin-top:1.6rem}
 .ban+.scratch{display:none}
 @media (max-width:759px){.info .ban{width:100vw;max-width:none;margin-left:calc(50% - 50vw)}}
+
+/* painted picture at the top */
+.hero{height:min(100svh,66rem);background:#4d120f}
+.hero .scene{object-position:76% 50%}
+.hero .shade{inset:0 0 3.2rem;background:linear-gradient(#4d120fb0,#4d120f66 40%,#4d120f00 60%)}
+.hero h1{text-shadow:0 2px 22px #3a0a08b0}.hero p{text-shadow:0 1px 5px #3a0a08,0 0 20px #3a0a08}
+@media(min-width:760px){.hero .scene{object-position:50% 45%}.hero h1{font-size:min(12vw,19svh,10rem)}.hero .shade{background:linear-gradient(100deg,#4d120fa0,#4d120f00 60%)}}
