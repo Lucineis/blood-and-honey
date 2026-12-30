@@ -134,3 +134,8 @@ dialog::backdrop{background:#2a120dcc}
 .hero .shade{inset:0 0 3.2rem;background:linear-gradient(#4d120fb0,#4d120f66 40%,#4d120f00 60%)}
 .hero h1{text-shadow:0 2px 22px #3a0a08b0}.hero p{text-shadow:0 1px 5px #3a0a08,0 0 20px #3a0a08}
 @media(min-width:760px){.hero .scene{object-position:50% 45%}.hero h1{font-size:min(12vw,19svh,10rem)}.hero .shade{background:linear-gradient(100deg,#4d120fa0,#4d120f00 60%)}}
+
+/* painted map */
+.mapbox svg{box-shadow:0 0 0 5px var(--honey),0 16px 40px #0d2a3699}
+.pin path{filter:drop-shadow(0 1px 3px #2a120d)}
+.pin,.pin:focus{outline:0}

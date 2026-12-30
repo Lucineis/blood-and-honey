@@ -98,15 +98,15 @@ window.MEN=[
  ties:{nikanor:"Has offered him nine thousand to stop being mysterious.",laelius:"Thinks that he's the emperor's uncle.",servius:"Thinks that he's three men."}}
 ];
 window.PLACES=[
-{id:"honey",x:232,y:306,name:"The Honey House",text:"A gladiator school by the Stabian Gate, with a leaking roof, forty beehives and nineteen fighters. It can hold sixty. There's one wooden sword over the desk, and it can set one man free. Every one of them was promised it.",who:["raskos","servius","drusus","pharnax","zosimus","iarbas"]},
-{id:"arena",x:330,y:236,name:"The arena",text:"Beasts in the morning, executions at noon, gladiators in the afternoon. It holds twenty thousand people. The best box has a yellow awning, and somebody's usually asleep in it.",who:["lartius","mask","vindorix"]},
-{id:"harbor",x:62,y:306,name:"The harbor",text:"Nine painted ships, one very long chain, and a lighthouse that the town's been paying for. Nobody has ever seen it.",who:["naevius"]},
-{id:"forum",x:128,y:240,name:"The Forum",text:"Lawyers, onions, honey cakes and gossip. The walls are covered in poems, and most of them are signed. One wall's been scrubbed clean.",who:["laelius","marcellus"]},
-{id:"fountain",x:206,y:196,name:"The House of the Fountain",text:"The most beautiful house in Pompeii. It's got forty rooms, one lapdog, and a packed bag by the back door.",who:["nikanor"]},
-{id:"tombs",x:92,y:166,name:"The Street of the Tombs",text:"The road out to Herculaneum, with the dead on both sides. The best plot's on the bend. Its owner likes to lie on it and frighten the carts.",who:["vindorix"]},
-{id:"dark",x:70,y:228,name:"The house by the sea gate",text:"Nobody lives there. There are curtains on the curtains. If you've been invited, don't bring a lamp.",who:["patron"]},
-{id:"opsius",x:276,y:158,name:"The Opsius school",text:"The other gladiator school. It's bigger, it's richer, and you can hear its owner from the harbor. There's a linen cupboard that sticks.",who:["numerius"]},
-{id:"mountain",x:222,y:62,name:"The mountain",text:"It's green right up to the top, and everybody says it's lovely. The wells have gone dry this summer. The wine tastes a little of sulfur. The bees are leaving.",who:["aulus"]}
+{id:"honey",x:223,y:314,name:"The Honey House",text:"A gladiator school by the Stabian Gate, with a leaking roof, forty beehives and nineteen fighters. It can hold sixty. There's one wooden sword over the desk, and it can set one man free. Every one of them was promised it.",who:["raskos","servius","drusus","pharnax","zosimus","iarbas"]},
+{id:"arena",x:333,y:185,name:"The arena",text:"Beasts in the morning, executions at noon, gladiators in the afternoon. It holds twenty thousand people. The best box has a yellow awning, and somebody's usually asleep in it.",who:["lartius","mask","vindorix"]},
+{id:"harbor",x:69,y:335,name:"The harbor",text:"Nine painted ships, one very long chain, and a lighthouse that the town's been paying for. Nobody has ever seen it.",who:["naevius"]},
+{id:"forum",x:188,y:206,name:"The Forum",text:"Lawyers, onions, honey cakes and gossip. The walls are covered in poems, and most of them are signed. One wall's been scrubbed clean.",who:["laelius","marcellus"]},
+{id:"fountain",x:186,y:125,name:"The House of the Fountain",text:"The most beautiful house in Pompeii. It's got forty rooms, one lapdog, and a packed bag by the back door.",who:["nikanor"]},
+{id:"tombs",x:28,y:108,name:"The Street of the Tombs",text:"The road out to Herculaneum, with the dead on both sides. The best plot's on the bend. Its owner likes to lie on it and frighten the carts.",who:["vindorix"]},
+{id:"dark",x:38,y:168,name:"The house by the sea gate",text:"Nobody lives there. There are curtains on the curtains. If you've been invited, don't bring a lamp.",who:["patron"]},
+{id:"opsius",x:303,y:116,name:"The Opsius school",text:"The other gladiator school. It's bigger, it's richer, and you can hear its owner from the harbor. There's a linen cupboard that sticks.",who:["numerius"]},
+{id:"mountain",x:232,y:33,name:"The mountain",text:"It's green right up to the top, and everybody says it's lovely. The wells have gone dry this summer. The wine tastes a little of sulfur. The bees are leaving.",who:["aulus"]}
 ];
 window.SECRETS=[
 {q:"What's the great secret of the Honey House?",a:"They're all free. Six years ago old Mellarius signed freedom papers for every fighter in the school. Then he lost his nerve and hid them. None of the men know. Nobody's owned them for years.",w:"Spoils Marcellus and the Patron"},
