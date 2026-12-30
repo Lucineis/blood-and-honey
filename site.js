@@ -26,7 +26,7 @@ function put(el,path,alt){pic(path,src=>{const im=new Image;im.src=src;im.alt=al
 const wide=matchMedia("(min-width:760px)");
 function combs(){document.querySelectorAll(".comb").forEach(c=>{c.replaceChildren();const l=MEN.filter(m=>m.side===c.dataset.side);let i=0;
  for(const n of wide.matches?[3,2,3]:[2,1,2,1,2]){const r=document.createElement("div");r.className="row";
-  for(const m of l.slice(i,i+=n)){const a=document.createElement("a");a.href="#"+m.id;a.className="cell";a.innerHTML=icon(m.icon)+`<span class="tag"><b>${m.name}</b><span>${m.title}</span></span>`;put(a,"men/"+m.id,"");r.append(a)}c.append(r)}})}
+  for(const m of l.slice(i,i+=n)){const a=document.createElement("a");a.href="#"+m.id;a.className="cell";a.innerHTML=`<span class="in">${icon(m.icon)}<span class="tag"><b>${m.name}</b><span>${m.title}</span></span></span>`;put(a.firstChild,"men/"+m.id,"");r.append(a)}c.append(r)}})}
 combs();wide.addEventListener("change",combs);
 
 const open=id=>location.hash=id;
@@ -36,7 +36,7 @@ const dlg=$("#prof");let home=0;
 function show(){const m=by(location.hash.slice(1));if(!m){dlg.open&&dlg.close();return}
  const link=(window.BOT_LINKS||{})[m.id];
  dlg.className=m.side==="marble"?"marbled":"";
- dlg.innerHTML=`<div class="bar"><button class="close">Close</button></div><div class="prof"><div class="pic" data-p="men/${m.id}">${icon(m.icon)}<p class="soon">Portrait coming soon</p></div><div class="info">
+ dlg.innerHTML=`<div class="bar"><button class="close">Close</button></div><div class="prof"><div class="pic" data-p="men/${m.id}">${icon(m.icon)}<p class="soon">Portrait coming soon</p></div><div class="info frame"><i></i><i></i><i></i><i></i>
  <h2 id="pname" tabindex="-1" autofocus>${m.name}</h2><p>${m.title}${m.age?`, ${m.age}`:""}</p><p class="hook">${m.hook}</p><p class="about">${m.about}</p>
  ${m.id==="patron"?'<p class="warn">Play him last. His story gives away everybody\'s secrets.</p>':m.spoil?'<p class="warn">His story gives away one of the big twists. Play Raskos first.</p>':""}
  ${link?`<a class="go" href="${encodeURI(link)}" target="_blank" rel="noopener">Play ${m.name}</a>`:""}
@@ -46,7 +46,7 @@ function show(){const m=by(location.hash.slice(1));if(!m){dlg.open&&dlg.close();
  <button class="copy">Copy the link to this page</button></div></div>`;
  dlg.querySelectorAll("[data-p]").forEach(p=>put(p,p.dataset.p,p.dataset.p.startsWith("men")?m.name:m.girl.name));
  if(!dlg.open){home=scrollY;dlg.showModal()}dlg.scrollTop=0;document.title=m.name+" | Blood and Honey"}
-const ties=m=>`<ul class="ties">${Object.entries(m.ties).map(([k,v])=>`<li><button data-man="${k}">${by(k).name}</button><br>${v}</li>`).join("")}</ul>`;
+const ties=m=>`<ul class="ties">${Object.entries(m.ties).map(([k,v])=>`<li><img src="img/thumbs/${k}.jpg" width="240" height="240" alt="" loading="lazy"><span><button data-man="${k}">${by(k).name}</button><br>${v}</span></li>`).join("")}</ul>`;
 dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.closest(".close"))dlg.close();
  const c=e.target.closest(".copy");if(c){const u=location.href;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>c.textContent="Link copied",()=>prompt("Copy this link:",u))}});
 dlg.addEventListener("close",()=>{document.title="Blood and Honey";if(by(location.hash.slice(1)))history.replaceState(null,"",location.pathname+location.search);scrollTo({top:home,behavior:"instant"})});
@@ -54,7 +54,7 @@ addEventListener("hashchange",show);show();
 
 const mb=$(".mood");
 function mood(k){mb.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));
- $(".picks").innerHTML=`<p>${MOODS[k][1]}</p><ul>${MEN.filter(m=>m.moods.includes(k)&&m.id!=="patron").map(m=>`<li><button data-man="${m.id}"><b>${m.name}</b><span>${m.hook}</span></button></li>`).join("")}</ul>`}
+ $(".picks").innerHTML=`<p>${MOODS[k][1]}</p><ul>${MEN.filter(m=>m.moods.includes(k)&&m.id!=="patron").map(m=>`<li><button data-man="${m.id}"><img src="img/thumbs/${m.id}.jpg" width="240" height="240" alt="" loading="lazy"><span><b>${m.name}</b>${m.hook}</span></button></li>`).join("")}</ul>`}
 for(const k in MOODS){const b=document.createElement("button");b.dataset.k=k;b.textContent=MOODS[k][0];b.onclick=()=>mood(k);mb.append(b)}mood("funny");
 
 const NS="http://www.w3.org/2000/svg",ms=$("#mapsvg");
@@ -71,11 +71,25 @@ const seen=new Set;
 for(const m of MEN)for(const k in m.ties){const key=[m.id,k].sort().join();if(seen.has(key))continue;seen.add(key);const l=document.createElementNS(NS,"path"),[x,y]=pos[m.id],[u,v]=pos[k];l.setAttribute("d",`M${x} ${y}Q320 312 ${u} ${v}`);l.setAttribute("class","tie");l.dataset.k=key;ws.append(l)}
 const linked=(a,b)=>seen.has([a,b].sort().join());
 for(const m of MEN){const g=document.createElementNS(NS,"g"),[x,y]=pos[m.id];g.setAttribute("class","node"+(m.side==="marble"?" m":""));g.dataset.id=m.id;g.setAttribute("aria-label",m.name);g.setAttribute("transform",`translate(${x} ${y})`);
- g.innerHTML=`<circle r="30"/>${icon(m.icon,'x="-17" y="-17" width="34" height="34"')}<text y="51">${m.name.replace("The Bronze ","The ")}</text>`;press(g,()=>web(m));ws.append(g)}
+ g.innerHTML=`<circle r="33"/><image href="img/thumbs/${m.id}.jpg" x="-29" y="-29" width="58" height="58" clip-path="circle(29px at 29px 29px)"/><circle class="rim" r="29"/><text y="55">${m.name.replace("The Bronze ","The ")}</text>`;press(g,()=>web(m));ws.append(g)}
 function web(m){ws.querySelectorAll(".tie").forEach(l=>l.classList.toggle("on",l.dataset.k.split(",").includes(m.id)));
  ws.querySelectorAll(".node").forEach(g=>{g.classList.toggle("on",g.dataset.id===m.id);g.classList.toggle("dim",g.dataset.id!==m.id&&!linked(m.id,g.dataset.id))});
  const back=MEN.filter(o=>o.ties[m.id]&&!m.ties[o.id]);
  $(".webtext").innerHTML=`<h3>${m.name}</h3>${ties(m)}${back.length?`<p>Also mixed up with ${back.map(o=>`<button data-man="${o.id}" style="color:var(--honey);font-weight:700">${o.name}</button>`).join(", ")}.</p>`:""}`}
 web(MEN[0]);
 
-const sc=$(".secrets");SECRETS.forEach(s=>{const b=document.createElement("button");b.className="secret";b.setAttribute("aria-expanded","false");b.innerHTML=`<h3>${s.q}</h3><p class="cover">${s.w}. Tap to uncover it.</p><p class="truth">${s.a}</p>`;b.onclick=()=>b.setAttribute("aria-expanded",b.getAttribute("aria-expanded")!=="true");sc.append(b)});
+const sc=$(".secrets");SECRETS.forEach(s=>{const b=document.createElement("button");b.className="secret";b.setAttribute("aria-expanded","false");b.innerHTML=`<i class="seal" aria-hidden="true">${icon("bee")}</i><h3>${s.q}</h3><p class="cover">${s.w}. Tap to uncover it.</p><p class="truth">${s.a}</p>`;b.onclick=()=>b.setAttribute("aria-expanded",b.getAttribute("aria-expanded")!=="true");sc.append(b)});
+
+
+// Ash starts to fall once you're past the map, and gets heavier towards the bottom.
+(()=>{if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+ const c=$("#ash"),x=c.getContext("2d"),from=$("#map"),F=[];let W,H,k=0,on=0,last=0;
+ const size=()=>{W=c.width=innerWidth;H=c.height=innerHeight};size();addEventListener("resize",size);
+ for(let i=0;i<90;i++)F.push({x:Math.random(),y:Math.random(),r:.8+Math.random()*2.4,v:.025+Math.random()*.05,p:Math.random()*6.3,e:i%9===0});
+ const want=()=>{const a=from.offsetTop,b=document.documentElement.scrollHeight-H;k=Math.max(0,Math.min(1,(scrollY-a)/(b-a)));if(k>0&&!on){on=1;last=0;requestAnimationFrame(draw)}};
+ function draw(t){const d=Math.min(.05,last?(t-last)/1000:0);last=t;x.clearRect(0,0,W,H);
+  if(k<=0||dlg.open||document.hidden){on=0;return}
+  F.slice(0,Math.ceil(k*F.length)).forEach(f=>{f.y+=(f.e?-1.3:1)*f.v*d;f.x+=Math.sin(t/1900+f.p)*.014*d;if(f.y>1.02)f.y=-.02;if(f.y<-.03)f.y=1.02;
+   x.fillStyle=f.e?`rgba(255,${130+40*Math.sin(t/160+f.p)|0},50,.85)`:"rgba(214,204,196,.5)";x.beginPath();x.ellipse(f.x*W,f.y*H,f.r*(f.e?.6:1),f.r*(f.e?.6:.65),f.p+t/2600,0,7);x.fill()});
+  requestAnimationFrame(draw)}
+ addEventListener("scroll",want,{passive:true});dlg.addEventListener("close",want);document.addEventListener("visibilitychange",want);want()})();
