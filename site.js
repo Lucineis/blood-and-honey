@@ -42,7 +42,7 @@ function show(){const m=by(location.hash.slice(1));if(!m){dlg.open&&dlg.close();
  ${m.id==="patron"?'<p class="warn">Play him last. His story gives away everybody\'s secrets.</p>':m.spoil?'<p class="warn">His story gives away one of the big twists. Play Raskos first.</p>':""}
  ${link?`<a class="go" href="${encodeURI(link)}" target="_blank" rel="noopener">Play ${m.name}</a>`:""}
  <p class="scratch">${m.quote}</p>
- <h3>Who you are</h3><div class="girl"><div class="pic" data-p="girls/${m.id}">${icon(m.icon)}</div><div><b>${m.girl.name}</b><p>${m.you}</p><p>${m.girl.look}.</p><p>Comes with ${m.girl.pet}.</p></div></div>
+
  <h3>Tangled up with</h3>${ties(m)}
  <button class="copy">Copy the link to this page</button></div></div>`;
  dlg.querySelectorAll("[data-p]").forEach(p=>put(p,p.dataset.p,p.dataset.p.startsWith("men")?m.name:m.girl.name));
