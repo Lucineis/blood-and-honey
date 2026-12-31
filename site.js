@@ -26,7 +26,7 @@ function put(el,path,alt){pic(path,src=>{const im=new Image;im.src=src;im.alt=al
 const wide=matchMedia("(min-width:760px)");
 function combs(){document.querySelectorAll(".comb").forEach(c=>{c.replaceChildren();const l=MEN.filter(m=>m.side===c.dataset.side);let i=0;
  for(const n of wide.matches?[3,2,3]:[2,1,2,1,2]){const r=document.createElement("div");r.className="row";
-  for(const m of l.slice(i,i+=n)){const a=document.createElement("a");a.href="#"+m.id;a.className="cell";a.innerHTML=`<span class="in">${icon(m.icon)}<span class="tag"><b>${m.name}</b><span>${m.title}</span></span></span>`;put(a.firstChild,"men/"+m.id,"");r.append(a)}c.append(r)}})}
+  for(const m of l.slice(i,i+=n)){const a=document.createElement("a");a.href="#"+m.id;a.className="cell";a.innerHTML=`<span class="in">${icon(m.icon)}<span class="tag"><b>${m.name}</b><span>${m.title}</span></span></span>`;put(a.firstChild,"hex/"+m.id,"");r.append(a)}c.append(r)}})}
 combs();wide.addEventListener("change",combs);
 
 const open=id=>location.hash=id;
