@@ -243,3 +243,10 @@ dialog,dialog.marbled{background-size:500px}
 html,a,button,summary,label,input,[role=button]{touch-action:manipulation}
 /* these are already framed around each face */
 .cell img{object-position:50% 0}
+
+
+/* === nights only: no white sections, easy on the eyes in a dark room === */
+.sand{background-color:#7a4a18;background-blend-mode:multiply;color:#fff0cf}.sand h2{color:#ffe3a3;text-shadow:0 2px 0 #1a07058c,0 4px 18px #1a070599}.sand .lau{fill:#edb03a}
+.marble{background-color:#26434e;background-blend-mode:multiply;color:#eaf2ec}.marble h2{color:#ffe3a3;text-shadow:0 2px 0 #06161c8c,0 4px 18px #06161c99}.marble .lau{fill:#edb03a}
+.secret{background-color:#26434e;background-blend-mode:multiply;color:#eaf2ec;box-shadow:inset 0 0 0 5px #1b323b,inset 0 0 0 6px #c08328,0 10px 26px #0a0606b3}.secret h3{color:#ffe3a3;text-shadow:0 1px 0 #06161c}
+.secret[aria-expanded=true]{background-color:#7a4a18;background-blend-mode:multiply;color:#fff0cf;box-shadow:inset 0 0 0 5px #5e3812,inset 0 0 0 6px #edb03a,0 10px 26px #0a0606b3}
